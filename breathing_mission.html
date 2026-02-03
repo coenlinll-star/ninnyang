@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>숨쉬기 미션</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #e8f8f5;
+      color: #333;
+      text-align: center;
+      padding: 50px;
+    }
+    .step {
+      display: none;
+      font-size: 2em;
+      margin-top: 100px;
+    }
+    .active {
+      display: block;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 1.2em;
+      margin-top: 50px;
+      cursor: pointer;
+      background-color: #aed6f1;
+      border: none;
+      border-radius: 10px;
+    }
+    #timer {
+      font-size: 3em;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div id="step0" class="step active">
+    <p>자, 준비되셨나요?</p>
+    <button onclick="nextStep()">시작하기</button>
+  </div>
+  <div id="step1" class="step">
+    <p>🌬️ 깊게 숨을 들이쉬세요</p>
+    <div id="timer1">5</div>
+  </div>
+  <div id="step2" class="step">
+    <p>⏸️ 이제 멈추세요</p>
+    <div id="timer2">5</div>
+  </div>
+  <div id="step3" class="step">
+    <p>🍃 천천히 내쉬세요</p>
+    <div id="timer3">5</div>
+  </div>
+  <div id="step4" class="step">
+    <p>잘 하셨습니다!<br>당신의 뇌가 숨을 쉬기 시작했어요 💛<br>오늘 하루도 응원합니다!</p>
+    <p style="margin-top: 30px;">Healight 💡</p>
+  </div>
+
+  <script>
+    let currentStep = 0;
+
+    function nextStep() {
+      document.getElementById("step" + currentStep).classList.remove("active");
+      currentStep++;
+      document.getElementById("step" + currentStep).classList.add("active");
+
+      if (currentStep === 1) startCountdown("timer1", 5, nextStep);
+      if (currentStep === 2) startCountdown("timer2", 5, nextStep);
+      if (currentStep === 3) startCountdown("timer3", 5, nextStep);
+    }
+
+    function startCountdown(id, seconds, callback) {
+      let timer = document.getElementById(id);
+      let count = seconds;
+      timer.innerText = count;
+      let interval = setInterval(() => {
+        count--;
+        timer.innerText = count;
+        if (count === 0) {
+          clearInterval(interval);
+          callback();
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
